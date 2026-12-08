@@ -67,7 +67,8 @@ class Pipeline:
             print('\n --- WARNING: use Kilosort (any version) for full functionality of the pipeline --- \n')
         
         # Initialize spikeinterface parallel processing
-        si.set_global_job_kwargs(n_jobs=self.settings['N_CORES'], progress_bar=True)
+        si.set_global_job_kwargs(n_jobs=self.settings['N_CORES'], progress_bar=True,
+                                 mp_context='spawn')
         
         # Load in spike sorting parameters
         if (config_dir / 'sorter_params' / f'{self.settings["SPIKE_SORTER"]}_params.json').is_file():
