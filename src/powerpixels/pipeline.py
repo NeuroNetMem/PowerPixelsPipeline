@@ -664,6 +664,7 @@ class Pipeline:
         param['plotGlobal'] = False
         param['verbose'] = False
         param.update(self.bombcell_params)
+        param['joblib_n_jobs'] = self.settings['N_CORES']
         quality_metrics, param, unit_type, unit_type_string = bc.run_bombcell(
             self.sorter_path / 'sorter_output', self.results_path / 'bombcell', param)
         print('Done')
